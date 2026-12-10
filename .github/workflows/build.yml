@@ -1,0 +1,65 @@
+name: Build and publish
+
+# Builds every package in packages/ for aarch64 (what Shellix runs) and publishes the signed apk repository on GitHub
+# Pages: https://jasjudge.github.io/shellix-repo. Signs with the secret SHELLIX_REPO_PRIVKEY.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build and sign
+        env:
+          SHELLIX_REPO_PRIVKEY: ${{ secrets.SHELLIX_REPO_PRIVKEY }}
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src -e SHELLIX_REPO_PRIVKEY alpine:3.25 sh scripts/build.sh
+          sudo chown -R "$(id -u):$(id -g)" public
+          test -f public/aarch64/APKINDEX.tar.gz
+
+      - name: Install test
+        run: |
+          docker run --rm -v "$PWD/public:/repo:ro" -v "$PWD/packages:/packages:ro" alpine:3.25 sh -c '
+            set -e
+            cp /repo/shellix-repo.rsa.pub /etc/apk/keys/
+            echo /repo >> /etc/apk/repositories
+            apk update
+            for d in /packages/*/; do
+              name=$(basename "$d")
+              apk add --no-cache "$name"
+              if [ -x "$d/test.sh" ]; then sh "$d/test.sh"; fi
+            done'
+
+      - name: Landing page
+        run: |
+          sh scripts/site.sh
+          cp install.sh public/
+          find public -type f | sort
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

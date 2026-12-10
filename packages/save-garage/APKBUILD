@@ -1,0 +1,30 @@
+# Save Garage for Shellix: edit a GTA VI story save on PS5 from an iPhone or iPad.
+# Source: https://github.com/jasjudge/save-garage-ios (the shellix branch). To release a change there, set _commit to
+# it (and pkgver when its VERSION changes, pkgrel=0), then update sha512sums.
+pkgname=save-garage
+pkgver=1.56.0
+pkgrel=0
+_commit=679eebc63b35f6314b708ee7d3990254d898c04d
+pkgdesc="Edit your GTA VI story save on PS5 from an iPhone or iPad"
+url="https://github.com/jasjudge/save-garage-ios"
+arch="noarch"
+license="GPL-3.0-only"
+depends="python3 py3-cryptography py3-psutil curl ca-certificates"
+options="!check"
+source="$pkgname-$_commit.tar.gz::https://github.com/jasjudge/save-garage-ios/archive/$_commit.tar.gz"
+builddir="$srcdir/save-garage-ios-$_commit"
+
+package() {
+	local dest="$pkgdir/usr/share/$pkgname"
+	mkdir -p "$dest"
+	cp -r engine ui vendor "$dest"/
+	find "$dest" -name '__pycache__' -type d -prune -exec rm -rf {} +
+	install -Dm755 packaging/shellix/save-garage "$pkgdir"/usr/bin/save-garage
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+	install -Dm644 NOTICE "$pkgdir"/usr/share/licenses/$pkgname/NOTICE
+	install -Dm644 CREDITS.md "$pkgdir"/usr/share/licenses/$pkgname/CREDITS.md
+}
+
+sha512sums="
+4be4489b4c4b60b924715f55155c4cb0de2b4290ff7109b8e67c44c8e3726a45932bdcfe046532fb2553ca465b37491b73902468420a802c532ade6bee7407b3  $pkgname-$_commit.tar.gz
+"
