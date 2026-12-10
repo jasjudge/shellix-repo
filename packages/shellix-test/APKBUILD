@@ -1,12 +1,12 @@
-# shellix-test: checks that Shellix works on a device, and writes the results to test.out.
+# shellix-test: checks that Shellix works on a device, and writes the results to a file named after the version, device and date.
 # shellix-repo: not listed
 # Source: https://github.com/jasjudge/shellix (tests/device). To release a change there, set _commit to it (and
 # pkgver when the test changes in a way worth a new version, pkgrel=0), then update sha512sums.
 pkgname=shellix-test
-pkgver=0.5
+pkgver=0.6
 pkgrel=0
-_commit=ecc8ab5899ce8b330ebdb1a5d89548eeefc12195
-pkgdesc="Checks that Shellix works on this device and writes the results to test.out"
+_commit=00f46766f6a1026b3dfdb59d561893a5ccdbab32
+pkgdesc="Checks that Shellix works on this device and saves the results to send"
 url="https://github.com/jasjudge/shellix/tree/master/tests/device"
 arch="aarch64"
 license="GPL-3.0-only"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-7dca97d250b15db116872295038d7e167914ca15b145e3f10025adb209a129d5a3ee089c05fa9716932732c3c7df59b85bf1b4c9fc8fbef6e20f6024b80df32c  shellix-$_commit.tar.gz
+e80a8cbf6d2fc1f259115bd1ae23b908c72ea420eb7ec38617ef91dd76ac47fd5deb547a833f8757f989a27d2b7c5739383e364d67d38aed392bb2f6f600249e  shellix-$_commit.tar.gz
 "
