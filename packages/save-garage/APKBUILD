@@ -1,10 +1,10 @@
 # Save Garage for Shellix: edit a GTA VI story save on PS5 from an iPhone or iPad.
-# Source: https://github.com/jasjudge/save-garage-ios (the shellix branch). To release a change there, set _commit to
+# Source: https://github.com/jasjudge/save-garage-ios (the main branch). To release a change there, set _commit to
 # it (and pkgver when its VERSION changes, pkgrel=0), then update sha512sums.
 pkgname=save-garage
 pkgver=1.56.0
-pkgrel=0
-_commit=679eebc63b35f6314b708ee7d3990254d898c04d
+pkgrel=1
+_commit=8dcb2c186c14d95786412a7a85c8ed72a8bcc789
 pkgdesc="Edit your GTA VI story save on PS5 from an iPhone or iPad"
 url="https://github.com/jasjudge/save-garage-ios"
 arch="noarch"
@@ -26,5 +26,5 @@ package() {
 }
 
 sha512sums="
-4be4489b4c4b60b924715f55155c4cb0de2b4290ff7109b8e67c44c8e3726a45932bdcfe046532fb2553ca465b37491b73902468420a802c532ade6bee7407b3  $pkgname-$_commit.tar.gz
+36ac0e0e31eaf194245b24d8c3850dfec3fcde4477fdd88a9ee3d7672a13e8d3d7b532c2b752a6d8d25b040be683ba6ccf6cd60f16828929f23496ff0b34e490  $pkgname-$_commit.tar.gz
 "
