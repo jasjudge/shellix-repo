@@ -3,9 +3,9 @@
 # Source: https://github.com/jasjudge/shellix (tests/device). To release a change there, set _commit to it (and
 # pkgver when the test changes in a way worth a new version, pkgrel=0), then update sha512sums.
 pkgname=shellix-test
-pkgver=0.3
+pkgver=0.4
 pkgrel=0
-_commit=d72742b4b5290d06883cd9320c08b08eb34d7a3b
+_commit=d3c977dcd210859fa6bd7c1f13ec9e11c0875456
 pkgdesc="Checks that Shellix works on this device and writes the results to test.out"
 url="https://github.com/jasjudge/shellix/tree/master/tests/device"
 arch="aarch64"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-9441b694c46c22d3db6784a5c3dc947a28466768588726160965498b401a1b24ce48b756dcecd1539a4f6575eb101367c6bfb326b5d00a865450478806fa7c55  shellix-$_commit.tar.gz
+504996d874d602fbf89675a6b195bf02175c5999c6f863e0c78587dec2a2869ab35b4b29660ec9ca8f47bda6a8a7602eddd2a04f2af8bb06306e49c545f8887a  shellix-$_commit.tar.gz
 "
