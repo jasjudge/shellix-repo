@@ -5,8 +5,8 @@
 # (and pkgver when its VERSION changes, pkgrel=0), then update sha512sums.
 pkgname=save-garage-ios
 pkgver=1.56.0
-pkgrel=0
-_commit=21b6962d530c82e8d7ff63ef7365b83e97e5ce22
+pkgrel=1
+_commit=eb9126d0ba46d6813ae93641aa837071fe578955
 pkgdesc="Edit your GTA VI story save on PS5 from an iPhone or iPad (a modified Save Garage)"
 url="https://github.com/jasjudge/save-garage-ios"
 arch="noarch"
@@ -30,5 +30,5 @@ package() {
 }
 
 sha512sums="
-6470c1897f0ce56bae7d003992d544fba36ae2a0db239f04c276eb145fa3fe6fc9d902d071e7cc07d25913d80a7fc7adfe678cbd43b9e987c7e24f9ac6784a1e  $pkgname-$_commit.tar.gz
+028b1b21b678dd291ed941c0ea6cad0d5c1e0afa41fe6d90c532b5e2f3640d75d3c5b60bd797714a1ed7b7e75c4d0ad0e9fd213c4c4ebccd2cd1bc990867db4e  $pkgname-$_commit.tar.gz
 "
