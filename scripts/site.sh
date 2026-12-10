@@ -1,7 +1,8 @@
 #!/bin/sh
 # Writes public/index.html, the repository's landing page, and copies its images from site/. Lists the packages built
 # in public/aarch64/, with each one's description from its packages/<name>/APKBUILD, 6 to a page, the one whose
-# packages/<name>/ changed most recently (by git history) first.
+# packages/<name>/ changed most recently (by git history) first. An APKBUILD with the line
+# "# shellix-repo: not listed" isn't listed.
 set -eu
 
 PER_PAGE=6
@@ -22,6 +23,8 @@ packages() {
         [ -e "$f" ] || continue
         basename "$f" .apk | sed 's/-[0-9][^-]*-r[0-9]*$//'
     done | sort -u | while read -r name; do
+        # packages that aren't apps, like shellix-test, say so in their APKBUILD and stay off the page
+        grep -q '^# shellix-repo: not listed' "packages/$name/APKBUILD" 2>/dev/null && continue
         when=$(git log -1 --format=%ct -- "packages/$name" 2>/dev/null || true)
         echo "${when:-0} $name"
     done | sort -k1,1nr -k2,2 | cut -d' ' -f2

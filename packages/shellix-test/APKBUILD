@@ -1,0 +1,32 @@
+# shellix-test: checks that Shellix works on a device, and writes the results to test.out.
+# shellix-repo: not listed
+# Source: https://github.com/jasjudge/shellix (tests/device). To release a change there, set _commit to it (and
+# pkgver when the test changes in a way worth a new version, pkgrel=0), then update sha512sums.
+pkgname=shellix-test
+pkgver=0.1
+pkgrel=0
+_commit=f981e7deaf0f09feffd7102a6c728389eb5d1b70
+pkgdesc="Checks that Shellix works on this device and writes the results to test.out"
+url="https://github.com/jasjudge/shellix/tree/master/tests/device"
+arch="aarch64"
+license="GPL-3.0-only"
+depends="strace python3 nodejs npm gcc musl-dev git sqlite xz openssh coreutils"
+makedepends="gcc musl-dev"
+options="!check"
+source="shellix-$_commit.tar.gz::https://github.com/jasjudge/shellix/archive/$_commit.tar.gz"
+builddir="$srcdir/shellix-$_commit"
+
+build() {
+	sh tests/device/build.sh "$builddir/out" "$pkgver-r$pkgrel"
+}
+
+package() {
+	cp -a "$builddir"/out/. "$pkgdir"/
+	install -Dm644 tests/device/README.md "$pkgdir"/usr/share/doc/$pkgname/README.md
+	install -Dm644 LICENSE.md "$pkgdir"/usr/share/licenses/$pkgname/LICENSE.md
+	install -Dm644 LICENSE.IOS "$pkgdir"/usr/share/licenses/$pkgname/LICENSE.IOS
+}
+
+sha512sums="
+af62ba0bf15ac16567ce737c56dea20d85bd8de7d774c38f7cfa5dbaac52ea2e1ee3386d6eb7b5d1018a89d9fb6eaf997786a9b96525aab596aebdadb694b03e  shellix-$_commit.tar.gz
+"
