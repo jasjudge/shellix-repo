@@ -1,3 +1,7 @@
+<p align="center">
+<img src=".github/header.jpg" alt="shellix-repo">
+</p>
+
 # shellix-repo
 
 An apk package repository of apps for Shellix, the Linux terminal app (Alpine Linux) for iPhone and iPad. The packages

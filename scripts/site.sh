@@ -102,19 +102,25 @@ cp site/*.png site/*.webp public/
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060a22">
+<meta name="theme-color" content="#45193b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf6f1" media="(prefers-color-scheme: light)">
 <title>shellix-repo: more apps for Shellix</title>
 <meta name="description" content="Extra apps for Shellix, the Linux command line for iPhone and iPad. Add the repository in one tap, then install apps with apk.">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
-    --ink: #060a22; --deep: #0a1446; --line: #1d2763; --line-soft: #131b4f;
-    --text: #ffffff; --muted: #b6c0ec; --faint: #8390c8; --green: #3ee08f; --green-ink: #03150b;
+    /* The Shellix brand colors: night plum, orchid, mist and gold (dark), cream, ink and orchid (light) */
+    --ink: #45193b; --deep: #6a2a5d; --line: #6e3463; --line-soft: #57244d; --panel: rgba(45, 16, 39, .6);
+    --text: #ffffff; --muted: #e8cfe0; --faint: #c9a6bf; --green: #ffc94a; --green-ink: #2d1027; --green-hover: #ffd77a;
     --display: -apple-system, "SF Pro Display", BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --bar: calc(84px + env(safe-area-inset-bottom));
-    color-scheme: dark;
+    color-scheme: dark light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --ink: #fbf6f1; --deep: #f1dceb; --line: #e2cfda; --line-soft: #f1e6ec; --panel: rgba(255, 255, 255, .7);
+            --text: #2d1027; --muted: #6e4a64; --faint: #85627a; --green: #96478a; --green-ink: #ffffff; --green-hover: #a3519a; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--ink); color: var(--text); -webkit-text-size-adjust: 100%; }
@@ -156,7 +162,7 @@ cp site/*.png site/*.webp public/
   .lead a { color: var(--text); }
   .label { font-size: 14px; font-weight: 600; color: var(--faint); margin-bottom: 8px; }
   .cmd { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--line); border-radius: 14px;
-         padding: 14px 14px 14px 16px; background: rgba(6, 10, 34, .72); }
+         padding: 14px 14px 14px 16px; background: var(--panel); }
   .cmd code { flex: 1; font: 14px/1.55 var(--mono); color: var(--text); overflow-wrap: anywhere; }
   .copy { flex: none; font: 600 13px/1 var(--display); color: var(--green); background: none; border: 1px solid var(--line);
           border-radius: 8px; padding: 7px 10px; cursor: pointer; transition: background .2s, color .2s; }
@@ -197,7 +203,7 @@ cp site/*.png site/*.webp public/
   .add { display: block; max-width: 34rem; margin: 0 auto; padding: 19px; border-radius: 18px; text-align: center;
          background: var(--green); color: var(--green-ink); font-weight: 900; font-size: 20px; letter-spacing: -.01em; text-decoration: none;
          box-shadow: 0 10px 24px -6px rgba(0, 0, 0, .55); transition: transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s; }
-  .add:hover { background: #5ce9a2; }
+  .add:hover { background: var(--green-hover); }
   .add:active { transform: scale(.98); }
   .add.add-inline { display: none; }
   .add small { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; opacity: .7; }
@@ -236,7 +242,7 @@ cp site/*.png site/*.webp public/
 <main>
   <section class="screen" id="add">
     <div class="inner">
-      <img class="art" src="fractal.webp" alt="" width="1600" height="900">
+      <img class="art" src="pixel.webp" alt="" width="1600" height="900">
       <h1>More apps for Shellix<span class="blink" aria-hidden="true"></span></h1>
       <p class="lead">Extra apps for <a href="https://github.com/jasjudge/shellix">Shellix</a>, the Linux command line for iPhone and iPad. Add this repository once, then install apps with apk.</p>
       <a class="add add-inline" href="$ADD_LINK">Add to Shellix<small>Opens Shellix and types the command</small></a>
