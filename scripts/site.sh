@@ -1,5 +1,6 @@
 #!/bin/sh
-# Writes public/index.html, the repository's landing page, and copies its images from site/. Lists the packages built
+# Writes public/index.html, the repository's landing page, and public/apps.json (the same list, read by the Apps page
+# on shellix.jasjudge.com), and copies its images from site/. Lists the packages built
 # in public/aarch64/, with each one's description from its packages/<name>/APKBUILD, 6 to a page, the one whose
 # packages/<name>/ changed most recently (by git history) first. An APKBUILD with the line
 # "# shellix-repo: not listed" isn't listed.
@@ -10,7 +11,7 @@ PER_PAGE=6
 URL=https://shellix-repo.jasjudge.com
 INSTALL="wget -qO- $URL/install.sh | sh"
 REMOVE="wget -qO- $URL/install.sh | sh -s -- --remove"
-ADD_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fjasjudge.github.io%2Fshellix-repo%2Finstall.sh%20%7C%20sh"
+ADD_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fshellix-repo.jasjudge.com%2Finstall.sh%20%7C%20sh"
 
 # A command as shown: hyphens never break, lines may break after a slash
 show() { printf %s "$1" | sed -e 's/-/\&#8209;/g' -e 's|/|/<wbr>|g' -e 's|/<wbr>/<wbr>|//|g'; }
@@ -309,3 +310,23 @@ HTML
 </html>
 HTML
 } > public/index.html
+
+# The same apps as JSON, newest updates first, for the Apps page on shellix.jasjudge.com
+json() { printf %s "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\n\r\t'; }
+{
+    printf '{"repository":"%s","install":"%s","remove":"%s","add_link":"%s","apps":[' "$URL" "$(json "$INSTALL")" "$(json "$REMOVE")" "$ADD_LINK"
+    first=1
+    printf '%s\n' "$pkgs" | while read -r pkg; do
+        [ -n "$pkg" ] || continue
+        (
+            set +eu
+            pkgdesc= pkgver= pkgrel= url= srcdir= pkgdir=
+            . "packages/$pkg/APKBUILD" >/dev/null 2>&1
+            [ "$first" = 1 ] || printf ,
+            printf '{"name":"%s","version":"%s","description":"%s","url":"%s"}' \
+                "$(json "$pkg")" "$(json "$pkgver-r$pkgrel")" "$(json "$pkgdesc")" "$(json "$url")"
+        )
+        first=0
+    done
+    printf ']}\n'
+} > public/apps.json
