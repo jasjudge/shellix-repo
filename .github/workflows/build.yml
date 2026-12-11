@@ -1,7 +1,7 @@
 name: Build and publish
 
 # Builds every package in packages/ for aarch64 (what Shellix runs) and publishes the signed apk repository on GitHub
-# Pages: https://jasjudge.github.io/shellix-repo. Signs with the secret SHELLIX_REPO_PRIVKEY.
+# Pages: https://shellix-repo.jasjudge.com. Signs with the secret SHELLIX_REPO_PRIVKEY.
 
 on:
   push:

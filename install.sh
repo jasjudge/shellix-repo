@@ -1,14 +1,16 @@
 #!/bin/sh
 # Adds shellix-repo, so that its apps can be installed with apk. Run this in Shellix:
 #
-#   wget -qO- https://jasjudge.github.io/shellix-repo/install.sh | sh
+#   wget -qO- https://shellix-repo.jasjudge.com/install.sh | sh
 #
 # To remove it again (apps that are already installed stay):
 #
-#   wget -qO- https://jasjudge.github.io/shellix-repo/install.sh | sh -s -- --remove
+#   wget -qO- https://shellix-repo.jasjudge.com/install.sh | sh -s -- --remove
 set -eu
 
-URL=https://jasjudge.github.io/shellix-repo
+URL=https://shellix-repo.jasjudge.com
+# The address before December 2026; it still works (GitHub forwards it), but is replaced by URL
+OLD_URL=https://jasjudge.github.io/shellix-repo
 KEY=/etc/apk/keys/shellix-repo.rsa.pub
 REPOSITORIES=/etc/apk/repositories
 
@@ -19,7 +21,7 @@ fi
 
 if [ "${1:-}" = --remove ]; then
     if [ -f "$REPOSITORIES" ]; then
-        grep -vxF "$URL" "$REPOSITORIES" > "$REPOSITORIES.tmp" || true
+        grep -vxF -e "$URL" -e "$OLD_URL" "$REPOSITORIES" > "$REPOSITORIES.tmp" || true
         cat "$REPOSITORIES.tmp" > "$REPOSITORIES"
         rm -f "$REPOSITORIES.tmp"
     fi
@@ -61,6 +63,12 @@ WaG3o5CDGgRBpHu1j0XFP/kCAwEAAQ==
 -----END PUBLIC KEY-----
 KEY
 
+# Swap the old address for the new one
+if grep -qxF "$OLD_URL" "$REPOSITORIES" 2>/dev/null; then
+    grep -vxF "$OLD_URL" "$REPOSITORIES" > "$REPOSITORIES.tmp" || true
+    cat "$REPOSITORIES.tmp" > "$REPOSITORIES"
+    rm -f "$REPOSITORIES.tmp"
+fi
 if ! grep -qxF "$URL" "$REPOSITORIES" 2>/dev/null; then
     echo "$URL" >> "$REPOSITORIES"
 fi

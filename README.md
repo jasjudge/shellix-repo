@@ -5,14 +5,14 @@
 # shellix-repo
 
 An apk package repository of apps for Shellix, the Linux terminal app (Alpine Linux) for iPhone and iPad. The packages
-are served from https://jasjudge.github.io/shellix-repo, for aarch64 only (what Shellix runs).
+are served from https://shellix-repo.jasjudge.com, for aarch64 only (what Shellix runs).
 
 ## Install
 
 In Shellix, add the repository once:
 
 ```sh
-wget -qO- https://jasjudge.github.io/shellix-repo/install.sh | sh
+wget -qO- https://shellix-repo.jasjudge.com/install.sh | sh
 ```
 
 The script checks that it's running in Shellix, adds the repository's key and address, then runs `apk update`. To

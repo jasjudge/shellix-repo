@@ -7,7 +7,7 @@ set -eu
 
 PER_PAGE=6
 
-URL=https://jasjudge.github.io/shellix-repo
+URL=https://shellix-repo.jasjudge.com
 INSTALL="wget -qO- $URL/install.sh | sh"
 REMOVE="wget -qO- $URL/install.sh | sh -s -- --remove"
 ADD_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fjasjudge.github.io%2Fshellix-repo%2Finstall.sh%20%7C%20sh"
