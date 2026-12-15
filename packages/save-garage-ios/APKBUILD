@@ -4,9 +4,9 @@
 # Source: https://github.com/jasjudge/save-garage-ios (the main branch). To release a change there, set _commit to it
 # (and pkgver when its VERSION changes, pkgrel=0), then update sha512sums.
 pkgname=save-garage-ios
-pkgver=1.56.0
-pkgrel=1
-_commit=eb9126d0ba46d6813ae93641aa837071fe578955
+pkgver=1.62.0
+pkgrel=0
+_commit=056370c0fc8631abbde63d7e1eb9796036bcc4a4
 pkgdesc="Edit your GTA VI story save on PS5 from an iPhone or iPad (a modified Save Garage)"
 url="https://github.com/jasjudge/save-garage-ios"
 arch="noarch"
@@ -30,5 +30,5 @@ package() {
 }
 
 sha512sums="
-028b1b21b678dd291ed941c0ea6cad0d5c1e0afa41fe6d90c532b5e2f3640d75d3c5b60bd797714a1ed7b7e75c4d0ad0e9fd213c4c4ebccd2cd1bc990867db4e  $pkgname-$_commit.tar.gz
+b949928c67da2d729d32f830f0abfb854f0328416cd9c59cb8a106bdf6441c82dae6a4bf662d70d0c7cacbc35b3468e223164763771cb1584e165927d8d4a614  $pkgname-$_commit.tar.gz
 "
