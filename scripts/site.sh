@@ -245,7 +245,7 @@ cp site/*.png site/*.webp public/
     <div class="inner">
       <img class="art" src="pixel.webp" alt="" width="1600" height="900">
       <h1>More apps for Shellix<span class="blink" aria-hidden="true"></span></h1>
-      <p class="lead">Extra apps for <a href="https://github.com/jasjudge/shellix">Shellix</a>, the Linux command line for iPhone and iPad. Add this repository once, then install apps with apk.</p>
+      <p class="lead">Extra apps for <a href="https://shellix.jasjudge.com">Shellix</a>, the Linux command line for iPhone and iPad. Add this repository once, then install apps with apk.</p>
       <a class="add add-inline" href="$ADD_LINK">Add to Shellix<small>Opens Shellix and types the command</small></a>
       <div>
         <p class="label">Or run this in Shellix</p>
