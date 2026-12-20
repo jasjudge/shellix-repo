@@ -12,6 +12,9 @@ URL=https://shellix-repo.jasjudge.com
 INSTALL="wget -qO- $URL/install.sh | sh"
 REMOVE="wget -qO- $URL/install.sh | sh -s -- --remove"
 ADD_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fshellix-repo.jasjudge.com%2Finstall.sh%20%7C%20sh"
+# Claude Code comes from Anthropic's own apk repository, which claude.sh adds
+CLAUDE="wget -qO- $URL/claude.sh | sh"
+CLAUDE_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fshellix-repo.jasjudge.com%2Fclaude.sh%20%7C%20sh"
 
 # A command as shown: hyphens never break, lines may break after a slash
 show() { printf %s "$1" | sed -e 's/-/\&#8209;/g' -e 's|/|/<wbr>|g' -e 's|/<wbr>/<wbr>|//|g'; }
@@ -171,6 +174,14 @@ cp site/*.png site/*.webp public/
   .copy.done { background: var(--green); color: var(--green-ink); border-color: var(--green); }
   .after { font-size: 15px; color: var(--muted); }
   .after code { font: 14px var(--mono); color: var(--text); }
+  .extra { border-top: 1px solid var(--line); padding-top: 18px; }
+  .extra h2 { font-size: 22px; letter-spacing: -.02em; }
+  .extra p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+  .extra-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .get { padding: 12px 18px; border: 1px solid var(--green); border-radius: 12px; color: var(--green); font-weight: 800; font-size: 16px;
+         line-height: 1.2; text-decoration: none; transition: background .2s; }
+  .get:hover { background: var(--line-soft); }
+  .extra .copy { padding: 14px 12px; border-radius: 12px; }
   details { font-size: 15px; color: var(--muted); }
   summary { cursor: pointer; color: var(--faint); font-weight: 600; width: max-content; }
   details[open] summary { margin-bottom: 10px; }
@@ -252,6 +263,15 @@ cp site/*.png site/*.webp public/
         <div class="cmd"><code>$(show "$INSTALL")</code><button class="copy" type="button" data-copy="$INSTALL">Copy</button></div>
       </div>
       <p class="after">Then install an app with <code>apk add NAME</code>, and update them all with <code>apk upgrade</code>.</p>
+      <section class="extra" aria-labelledby="claude">
+        <h2 id="claude">Claude Code</h2>
+        <p>Installed from Anthropic's own repository, so you don't need to add this one. Takes up about 340 MB, and needs a Claude account.</p>
+        <div class="extra-actions">
+          <a class="get" href="$CLAUDE_LINK">Install Claude</a>
+          <button class="copy" type="button" data-copy="$CLAUDE">Copy command</button>
+        </div>
+        <p>Shellix opens and types the command. Press Return to run it.</p>
+      </section>
       <details>
         <summary>Remove the repository</summary>
         <p>Apps you already installed stay until you remove them with <code>apk del NAME</code>.</p>
