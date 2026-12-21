@@ -42,6 +42,7 @@ app() {
         pkgdesc= pkgver= pkgrel= url= srcdir= pkgdir=
         . "packages/$1/APKBUILD" >/dev/null 2>&1
         name=$(printf %s "$1" | esc)
+        link=$(printf %s "$1" | sed 's/+/%2B/g')
         desc=$(printf %s "$pkgdesc" | esc)
         src=$(printf %s "$url" | esc)
         if [ -n "$url" ]; then title="<a href=\"$src\">$name</a>"; else title=$name; fi
@@ -49,7 +50,7 @@ app() {
         <li class="app">
           <div class="app-head">
             <h3>$title</h3><span class="ver">$pkgver-r$pkgrel</span>
-            <button class="copy" type="button" data-copy="apk add $name" aria-label="Copy apk add $name">Copy apk add</button>
+            <a class="copy install" href="shellix://type?command=apk%20add%20$link" data-copy="apk add $name" aria-label="Install $name">Install</a>
           </div>
           <p>$desc</p>
         </li>
@@ -208,7 +209,7 @@ cp site/*.png site/*.webp public/
   h3 a { text-decoration: none; }
   h3 a:hover { text-decoration: underline; }
   .ver { font: 12px var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
-  .app-head .copy { margin-left: auto; }
+  .app-head .copy { margin-left: auto; text-decoration: none; }
   .app p { margin-top: 3px; font-size: 15px; line-height: 1.35; color: var(--muted); }
   .empty { margin-top: 26px; color: var(--muted); }
   .pages { display: contents; }
@@ -323,12 +324,52 @@ HTML
   place();
 
   // Copy buttons
-  document.querySelectorAll(".copy").forEach(b => {
+  document.querySelectorAll("button.copy").forEach(b => {
     const label = b.textContent;
     b.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; b.classList.add("done"); }
       catch { b.textContent = "Select it"; }
       setTimeout(() => { b.textContent = label; b.classList.remove("done"); }, 1600);
+    });
+  });
+
+  // Install buttons open Shellix, which types the command. If it doesn't open, the command is copied instead.
+  // Only iPhones and iPads can have Shellix (an iPad says it's a Mac, but has a touch screen).
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  document.querySelectorAll(".install").forEach(a => {
+    const label = a.textContent;
+    let busy = false;
+    // Resolves to true when the page is left for another app, or false after 2 seconds
+    const opened = () => new Promise(done => {
+      const end = left => {
+        clearTimeout(timer);
+        document.removeEventListener("visibilitychange", hidden);
+        removeEventListener("pagehide", gone);
+        done(left);
+      };
+      const gone = () => end(true), hidden = () => document.hidden && end(true);
+      const timer = setTimeout(() => end(document.hidden), 2000);
+      document.addEventListener("visibilitychange", hidden);
+      addEventListener("pagehide", gone);
+    });
+    a.addEventListener("click", async e => {
+      if (!ios) e.preventDefault();
+      if (busy) return;
+      busy = true;
+      const left = ios ? opened() : Promise.resolve(false);
+      // Safari only allows copying that starts during the tap, so it starts now and gets its text later
+      const text = left.then(l => { if (l) throw new Error("opened"); return new Blob([a.dataset.copy], { type: "text/plain" }); });
+      text.catch(() => {});
+      let copied = false;
+      try { await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]); copied = true; } catch {}
+      if (!await left) {
+        a.textContent = copied ? "Copied" : a.dataset.copy;
+        a.classList.toggle("done", copied);
+        await new Promise(done => setTimeout(done, copied ? 1600 : 6000));
+        a.textContent = label;
+        a.classList.remove("done");
+      }
+      busy = false;
     });
   });
 </script>
