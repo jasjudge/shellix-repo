@@ -39,5 +39,5 @@ Or open https://shellix-repo.jasjudge.com on the iPhone or iPad and tap Install 
 press Return to run it.
 
 It's a download of about 170 MB and takes up about 340 MB. Run `claude` to start it; you need a Claude account. Update it
-with `apk update && apk upgrade claude-code`. To remove it and Anthropic's repository again, run the script with
-`sh -s -- --remove` instead of `sh`.
+with `apk update && apk upgrade claude-code`. To remove Anthropic's repository again, run the script with
+`sh -s -- --remove` instead of `sh`. Claude Code stays until you remove it with `apk del claude-code`.
