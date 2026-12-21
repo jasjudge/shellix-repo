@@ -5,7 +5,7 @@
 #
 # Update it later with: apk update && apk upgrade claude-code
 #
-# To remove Claude Code and the repository again (settings in ~/.claude stay):
+# To remove the repository again (Claude Code stays until apk del claude-code):
 #
 #   wget -qO- https://shellix-repo.jasjudge.com/claude.sh | sh -s -- --remove
 set -eu
@@ -32,10 +32,9 @@ remove_repository() {
 }
 
 if [ "${1:-}" = --remove ]; then
-    if apk info -e claude-code >/dev/null; then apk del claude-code; fi
     remove_repository
     rm -f "$KEY"
-    echo "Removed Claude Code. Your settings in ~/.claude are still there."
+    echo "Removed Anthropic's repository. If Claude Code is installed, it stays until you remove it with: apk del claude-code"
     exit 0
 fi
 

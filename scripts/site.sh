@@ -183,7 +183,7 @@ cp site/*.png site/*.webp public/
   .get { padding: 12px 18px; border: 1px solid var(--green); border-radius: 12px; color: var(--green); font-weight: 800; font-size: 16px;
          line-height: 1.2; text-decoration: none; transition: background .2s; }
   .get:hover { background: var(--line-soft); }
-  .extra .nowrap { white-space: nowrap; }
+  .nowrap { white-space: nowrap; }
   .extra .extra-actions + p { margin-top: 12px; }
   .extra .copy { padding: 14px 12px; border-radius: 12px; }
   details { font-size: 15px; color: var(--muted); }
@@ -281,7 +281,7 @@ cp site/*.png site/*.webp public/
         <summary>Remove the repositories</summary>
         <p><b>Shellix repository.</b> Apps you already installed stay until you remove them with <code>apk del NAME</code>.</p>
         <div class="cmd"><code>$(show "$REMOVE")</code><button class="copy" type="button" data-copy="$REMOVE">Copy</button></div>
-        <p class="next"><b>Anthropic's repository.</b> This removes Claude Code too, but keeps your settings in <code>~/.claude</code>.</p>
+        <p class="next"><b>Anthropic's repository.</b> Claude Code stays until you remove it with <code>apk del <span class="nowrap">claude-code</span></code>.</p>
         <div class="cmd"><code>$(show "$CLAUDE_REMOVE")</code><button class="copy" type="button" data-copy="$CLAUDE_REMOVE">Copy</button></div>
       </details>
     </div>
