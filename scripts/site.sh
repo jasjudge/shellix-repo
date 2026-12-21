@@ -14,6 +14,7 @@ REMOVE="wget -qO- $URL/install.sh | sh -s -- --remove"
 ADD_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fshellix-repo.jasjudge.com%2Finstall.sh%20%7C%20sh"
 # Claude Code comes from Anthropic's own apk repository, which claude.sh adds
 CLAUDE="wget -qO- $URL/claude.sh | sh"
+CLAUDE_REMOVE="wget -qO- $URL/claude.sh | sh -s -- --remove"
 CLAUDE_LINK="shellix://type?command=wget%20-qO-%20https%3A%2F%2Fshellix-repo.jasjudge.com%2Fclaude.sh%20%7C%20sh"
 
 # A command as shown: hyphens never break, lines may break after a slash
@@ -188,6 +189,7 @@ cp site/*.png site/*.webp public/
   summary { cursor: pointer; color: var(--faint); font-weight: 600; width: max-content; }
   details[open] summary { margin-bottom: 10px; }
   details p { margin-bottom: 10px; }
+  details p.next { margin-top: 18px; }
 
   /* The app pages: 6 compact rows each */
   .apps-page { padding-top: calc(76px + env(safe-area-inset-top)); }
@@ -275,9 +277,11 @@ cp site/*.png site/*.webp public/
         <p>Shellix opens and types the command. Press Return to run it.</p>
       </section>
       <details>
-        <summary>Remove the repository</summary>
-        <p>Apps you already installed stay until you remove them with <code>apk del NAME</code>.</p>
+        <summary>Remove the repositories</summary>
+        <p><b>Shellix repository.</b> Apps you already installed stay until you remove them with <code>apk del NAME</code>.</p>
         <div class="cmd"><code>$(show "$REMOVE")</code><button class="copy" type="button" data-copy="$REMOVE">Copy</button></div>
+        <p class="next"><b>Anthropic's repository.</b> This removes Claude Code too, but keeps your settings in <code>~/.claude</code>.</p>
+        <div class="cmd"><code>$(show "$CLAUDE_REMOVE")</code><button class="copy" type="button" data-copy="$CLAUDE_REMOVE">Copy</button></div>
       </details>
     </div>
   </section>
