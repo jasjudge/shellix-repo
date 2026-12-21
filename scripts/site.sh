@@ -181,6 +181,8 @@ cp site/*.png site/*.webp public/
   .get { padding: 12px 18px; border: 1px solid var(--green); border-radius: 12px; color: var(--green); font-weight: 800; font-size: 16px;
          line-height: 1.2; text-decoration: none; transition: background .2s; }
   .get:hover { background: var(--line-soft); }
+  .extra .nowrap { white-space: nowrap; }
+  .extra .extra-actions + p { margin-top: 12px; }
   .extra .copy { padding: 14px 12px; border-radius: 12px; }
   details { font-size: 15px; color: var(--muted); }
   summary { cursor: pointer; color: var(--faint); font-weight: 600; width: max-content; }
@@ -265,8 +267,7 @@ cp site/*.png site/*.webp public/
       <p class="after">Then install an app with <code>apk add NAME</code>, and update them all with <code>apk upgrade</code>.</p>
       <section class="extra" aria-labelledby="claude">
         <h2 id="claude">Claude Code</h2>
-        <p>Comes straight from Anthropic. Takes up about 340 MB, and needs a Claude account.</p>
-        <p>Installing it also adds Anthropic's repository to Shellix. To update Claude Code later, run <code>apk update &amp;&amp; apk upgrade claude-code</code>.</p>
+        <p>Adds Anthropic's repository and installs Claude Code from it (about 340 MB). To update it later, run <code>apk update &amp;&amp; apk upgrade <span class="nowrap">claude-code</span></code>.</p>
         <div class="extra-actions">
           <a class="get" href="$CLAUDE_LINK">Install Claude</a>
           <button class="copy" type="button" data-copy="$CLAUDE">Copy command</button>
